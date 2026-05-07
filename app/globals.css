@@ -1,26 +1,593 @@
 @import "tailwindcss";
 
+/* ================================================================== */
+/*  黑白灰 — 亮色                                                       */
+/* ================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f5f5;
+  --bg-inset: #f7f7f7;
+
+  --border: #e5e5e5;
+  --border-light: #ededed;
+  --border-strong: #d4d4d4;
+
+  --text-heading: #0a0a0a;
+  --text-body: #1a1a1a;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --text-faint: #a3a3a3;
+
+  --accent: #0a0a0a;
+  --accent-subtle: #f5f5f5;
+
+  --sidebar-bg: #fafafa;
+  --sidebar-muted: #737373;
+  --sidebar-active-bg: #ededed;
+  --sidebar-active-text: #0a0a0a;
+  --sidebar-active-border: #0a0a0a;
+  --sidebar-hover-bg: #f0f0f0;
+  --overlay-scrim: rgba(0, 0, 0, 0.2);
+
+  --badge-bg: #ededed;
+  --badge-text: #1a1a1a;
+
+  --code-bg: #f7f7f7;
+  --code-text: #1a1a1a;
+  --code-inline-bg: #ededed;
+
+  --hint-bg: #f7f7f7;
+  --hint-border: #e5e5e5;
+  --hint-text: #525252;
+
+  --success-bg: #f7f7f7;
+  --success-border: #e5e5e5;
+  --success-text: #525252;
+  --warning-bg: #f7f7f7;
+  --warning-border: #d4d4d4;
+  --warning-text: #525252;
+
+  --supplement-underline: #737373;
+
+  --table-header-bg: #f7f7f7;
+  --table-border: #e5e5e5;
+  --table-row-hover: #fafafa;
+
+  --scrollbar-thumb: #d4d4d4;
+  --scrollbar-hover: #a3a3a3;
 }
 
+/* ================================================================== */
+/*  黑白灰 — 暗色                                                       */
+/* ================================================================== */
+.dark {
+  --bg-page: #0a0a0a;
+  --bg-card: #141414;
+  --bg-card-hover: #1f1f1f;
+  --bg-inset: #171717;
+
+  --border: #262626;
+  --border-light: #1f1f1f;
+  --border-strong: #404040;
+
+  --text-heading: #fafafa;
+  --text-body: #e5e5e5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --text-faint: #525252;
+
+  --accent: #fafafa;
+  --accent-subtle: #1f1f1f;
+
+  --sidebar-bg: #0a0a0a;
+  --sidebar-muted: #a3a3a3;
+  --sidebar-active-bg: #262626;
+  --sidebar-active-text: #fafafa;
+  --sidebar-active-border: #fafafa;
+  --sidebar-hover-bg: #1f1f1f;
+  --overlay-scrim: rgba(0, 0, 0, 0.6);
+
+  --badge-bg: #262626;
+  --badge-text: #fafafa;
+
+  --code-bg: #171717;
+  --code-text: #e5e5e5;
+  --code-inline-bg: #262626;
+
+  --hint-bg: #171717;
+  --hint-border: #262626;
+  --hint-text: #a3a3a3;
+
+  --success-bg: #171717;
+  --success-border: #262626;
+  --success-text: #a3a3a3;
+  --warning-bg: #171717;
+  --warning-border: #404040;
+  --warning-text: #a3a3a3;
+
+  --supplement-underline: #a3a3a3;
+
+  --table-header-bg: #171717;
+  --table-border: #262626;
+  --table-row-hover: #1f1f1f;
+
+  --scrollbar-thumb: #404040;
+  --scrollbar-hover: #525252;
+}
+
+/* ================================================================== */
+/*  Tailwind Theme                                                     */
+/* ================================================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-body);
+  --color-card: var(--bg-card);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ================================================================== */
+/*  Base                                                               */
+/* ================================================================== */
+body {
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: background 0.15s, color 0.15s;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ================================================================== */
+/*  文档容器                                                            */
+/* ================================================================== */
+.gh-prose {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.gh-prose h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+.gh-prose h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--border);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.gh-prose h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.gh-prose p {
+  margin-bottom: 0.75rem;
+  color: var(--text-body);
+}
+.gh-prose a {
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--text-faint);
+  text-underline-offset: 3px;
+}
+.gh-prose a:hover {
+  text-decoration-color: var(--text-heading);
+}
+.gh-prose strong {
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+/* 行内 code */
+.gh-prose code:not(pre code) {
+  background: var(--code-inline-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 88%;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--text-heading);
+}
+
+/* 代码块 */
+.gh-prose pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.gh-prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: var(--code-text);
+  font-family: inherit;
+}
+
+/* 表格 */
+.gh-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--table-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  font-size: 13px;
+}
+.gh-prose thead {
+  background: var(--table-header-bg);
+}
+.gh-prose th {
+  font-weight: 600;
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--table-border);
+  color: var(--text-heading);
+}
+.gh-prose td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--table-border);
+  color: var(--text-body);
+}
+.gh-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+.gh-prose tbody tr:hover {
+  background: var(--table-row-hover);
+}
+
+/* 列表 */
+.gh-prose ul, .gh-prose ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.gh-prose li {
+  margin-bottom: 0.25rem;
+}
+
+/* 引用 */
+.gh-prose blockquote {
+  border-left: 3px solid var(--border-strong);
+  padding: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+  background: var(--bg-inset);
+  border-radius: 0 4px 4px 0;
+}
+
+/* 分割线 */
+.gh-prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* ================================================================== */
+/*  提示块 — 全部使用统一灰度                                            */
+/* ================================================================== */
+.gh-note {
+  border: 1px solid var(--hint-border);
+  background: var(--hint-bg);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 13px;
+  color: var(--hint-text);
+}
+.gh-note-success,
+.gh-note-warning {
+  border-color: var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+}
+
+.gh-tip {
+  border-left: 3px solid var(--border-strong);
+  padding: 0.625rem 1rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--bg-inset);
+  margin-bottom: 0.75rem;
+  font-size: 13px;
+}
+.gh-tip-success,
+.gh-tip-warning {
+  border-left-color: var(--text-muted);
+  background: var(--bg-inset);
+}
+
+/* 徽章 */
+.module-badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 8px;
+  border-radius: 2em;
+  line-height: 22px;
+  font-family: var(--font-mono), monospace;
+  transition: background 0.15s, color 0.15s;
+}
+
+.module-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.module-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+/* ================================================================== */
+/*  可交互元素                                                          */
+/* ================================================================== */
+.hover-card {
+  transition: background 0.15s;
+}
+.hover-card:hover {
+  background: var(--bg-card-hover);
+}
+
+.hover-lift {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: background 0.15s, border-color 0.15s;
+}
+.hover-lift:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.link-accent {
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--text-faint);
+  text-underline-offset: 2px;
+}
+.link-accent:hover {
+  text-decoration-color: var(--text-heading);
+}
+
+/* ================================================================== */
+/*  补充说明段落                                                        */
+/* ================================================================== */
+.supplement-text {
+  text-decoration: underline;
+  text-decoration-color: var(--supplement-underline);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-style: solid;
+}
+
+/* ================================================================== */
+/*  自定义滚动条                                                        */
+/* ================================================================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ================================================================== */
+/*  侧边栏导航项                                                        */
+/* ================================================================== */
+.sidebar-item {
+  position: relative;
+  color: var(--text-secondary);
+  font-weight: 400;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.sidebar-item:hover {
+  background: var(--sidebar-hover-bg);
+  color: var(--text-heading);
+}
+.sidebar-item[data-active] {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-text);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--sidebar-active-border);
+}
+
+.sidebar-child {
+  position: relative;
+  color: var(--text-muted);
+  font-weight: 400;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.sidebar-child:hover {
+  background: var(--sidebar-hover-bg);
+  color: var(--text-secondary);
+}
+.sidebar-child[data-active] {
+  color: var(--sidebar-active-text);
+  font-weight: 500;
+  background: var(--sidebar-active-bg);
+  box-shadow: inset 3px 0 0 var(--sidebar-active-border);
+}
+
+.sidebar-section-label {
+  color: var(--sidebar-muted);
+}
+
+.demo-surface {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 1rem;
+}
+.demo-code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.reading-title {
+  color: var(--text-heading);
+}
+.reading-subtitle {
+  color: var(--text-secondary);
+}
+.reading-caption {
+  color: var(--text-muted);
+}
+.reading-strong {
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+/* ================================================================== */
+/*  覆盖 gh-prose 内硬编码 Tailwind 颜色 → 全部映射为灰度                 */
+/*  亮+暗双模式适用                                                     */
+/* ================================================================== */
+
+/* stone */
+.gh-prose [class*="text-stone-7"],
+.gh-prose [class*="text-stone-6"] {
+  color: var(--text-heading);
+}
+.gh-prose [class*="text-stone-5"],
+.gh-prose [class*="text-stone-4"] {
+  color: var(--text-secondary);
+}
+.gh-prose [class*="text-stone-3"] {
+  color: var(--text-muted);
+}
+.gh-prose [class*="bg-stone-8"],
+.gh-prose [class*="bg-stone-9"] {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+}
+.gh-prose [class*="bg-stone-2"],
+.gh-prose [class*="bg-stone-1"] {
+  background-color: var(--bg-inset);
+}
+.gh-prose [class*="bg-white"] {
+  background-color: var(--bg-card);
+}
+.gh-prose [class*="border-stone"] {
+  border-color: var(--border);
+}
+
+/* 全部彩色文字 → 次要灰 */
+.gh-prose [class*="text-green"],
+.gh-prose [class*="text-orange"],
+.gh-prose [class*="text-amber"],
+.gh-prose [class*="text-blue"],
+.gh-prose [class*="text-red"],
+.gh-prose [class*="text-purple"],
+.gh-prose [class*="text-yellow"],
+.gh-prose [class*="text-sky"],
+.gh-prose [class*="text-teal"],
+.gh-prose [class*="text-pink"],
+.gh-prose [class*="text-indigo"],
+.gh-prose [class*="text-cyan"],
+.gh-prose [class*="text-lime"],
+.gh-prose [class*="text-emerald"],
+.gh-prose [class*="text-rose"],
+.gh-prose [class*="text-violet"],
+.gh-prose [class*="text-fuchsia"] {
+  color: var(--text-secondary);
+}
+
+/* 全部彩色背景 → 浅灰 */
+.gh-prose [class*="bg-green"],
+.gh-prose [class*="bg-orange"],
+.gh-prose [class*="bg-amber"],
+.gh-prose [class*="bg-blue"],
+.gh-prose [class*="bg-red"],
+.gh-prose [class*="bg-purple"],
+.gh-prose [class*="bg-yellow"],
+.gh-prose [class*="bg-sky"],
+.gh-prose [class*="bg-teal"],
+.gh-prose [class*="bg-pink"],
+.gh-prose [class*="bg-indigo"],
+.gh-prose [class*="bg-cyan"],
+.gh-prose [class*="bg-lime"],
+.gh-prose [class*="bg-emerald"],
+.gh-prose [class*="bg-rose"],
+.gh-prose [class*="bg-violet"],
+.gh-prose [class*="bg-fuchsia"] {
+  background-color: var(--bg-inset);
+}
+
+/* 全部彩色边框 → 中性灰 */
+.gh-prose [class*="border-green"],
+.gh-prose [class*="border-orange"],
+.gh-prose [class*="border-amber"],
+.gh-prose [class*="border-blue"],
+.gh-prose [class*="border-red"],
+.gh-prose [class*="border-purple"],
+.gh-prose [class*="border-yellow"],
+.gh-prose [class*="border-sky"],
+.gh-prose [class*="border-teal"],
+.gh-prose [class*="border-pink"],
+.gh-prose [class*="border-indigo"],
+.gh-prose [class*="border-cyan"],
+.gh-prose [class*="border-lime"],
+.gh-prose [class*="border-emerald"],
+.gh-prose [class*="border-rose"],
+.gh-prose [class*="border-violet"],
+.gh-prose [class*="border-fuchsia"] {
+  border-color: var(--border);
+}
+
+/* 深色阶（700/800）→ 加重 heading 色 */
+.gh-prose [class*="text-green-7"],
+.gh-prose [class*="text-green-8"],
+.gh-prose [class*="text-orange-7"],
+.gh-prose [class*="text-orange-8"],
+.gh-prose [class*="text-amber-7"],
+.gh-prose [class*="text-amber-8"],
+.gh-prose [class*="text-blue-7"],
+.gh-prose [class*="text-blue-8"],
+.gh-prose [class*="text-red-7"],
+.gh-prose [class*="text-red-8"],
+.gh-prose [class*="text-purple-7"],
+.gh-prose [class*="text-purple-8"] {
+  color: var(--text-heading);
+  font-weight: 600;
 }
